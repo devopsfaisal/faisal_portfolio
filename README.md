@@ -24,10 +24,21 @@ The portfolio is hosted on a highly available, enterprise-grade serverless archi
 ```
 
 - **Private S3 Bucket**: All public access blocked; accessed exclusively via CloudFront Origin Access Control (OAC).
-- **AWS CloudFront Distribution**: Global edge caching, HTTP to HTTPS redirection, TLS 1.3 encryption, and automated cache invalidation.
+- **AWS CloudFront Distribution**: Global edge caching, HTTP to HTTPS redirection, TLS 1.3 encryption, `Managed-SecurityHeadersPolicy` (HSTS, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-XSS-Protection`), and automated cache invalidation.
 - **AWS Certificate Manager (ACM)**: SSL/TLS certificate in `us-east-1` attached to `faisal.host` and `www.faisal.host`.
 - **Amazon Route 53**: Dual-stack IPv4 (A) and IPv6 (AAAA) Alias records pointing to CloudFront.
-- **GitHub Actions CI/CD**: Automated pipeline triggering on every `git push` to `main`.
+- **GitHub Actions CI/CD**: Automated pipelines triggering on push to `dev` (`deploy-preview.yml` -> `preview.faisal.host`) and `main` (`deploy-prod.yml` -> `faisal.host`).
+
+---
+
+## ✨ Key Portfolio Modules
+
+- **Career Timeline & Synced Resume (`Sep 2018 – Present`)**: 6-stage career progression (Indicsoft Technologies, Viiking Paymaster, Eye Care Leaders, Binmile Technologies, Incedo, State Bank of India) synced across HTML, interactive CLI, and downloadable `assets/Faisal_Ansari_Resume.pdf`, with an **In-Page Resume Preview Modal**.
+- **Interactive Cloud Terminal (`js/terminal.js`)**: Supports `faisal --experience`, `faisal --timeline`, `faisal --skills`, `faisal --compliance`, `cat /etc/architecture`, `sre-probe`, live `dig` / `nslookup` via DNS-over-HTTPS, and `ssl-check`.
+- **11 Architecture Case Studies (`js/app.js`)**: Filterable deep dives across Banking & Enterprise, AWS & Cloud Infra (including FinTech ERP containerization & IPSec VPN), CI/CD & Air-Gapped Appliances, and DevSecOps.
+- **Live Edge Telemetry & Security Inspector (`js/edge-telemetry.js`, `js/dns-security.js`)**: Real W3C Navigation Timing waterfall probe and RFC 8484 Google DoH DNS/TLS audit modal.
+- **Knowledge Hub (Coming Soon)**: `blog.faisal.host` and `notes.faisal.host` surfaced via an in-page Coming Soon modal and paused in `devopsfaisal/status` (`.upptimerc.yml`) until DNS cutover.
+- **SEO & Structured Data (`index.html`, `sitemap.xml`)**: Schema.org `Person` JSON-LD with `hasCredential` (4 AWS/GitHub certs + AMU MCA & B.Sc. degrees), `alumniOf`, `alternateName`, and synced `sitemap.xml`.
 
 ---
 
