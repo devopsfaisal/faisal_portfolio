@@ -39,13 +39,15 @@ document.addEventListener('DOMContentLoaded', () => {
   <span class="term-hl-cyan">ssl-check</span>             Audit ACM TLS 1.3 certificate & strict HSTS guardrails
   <span class="term-hl-green">status</span>                Inspect live platform SLA uptime (status.faisal.host)
   <span class="term-hl-purple">topmate</span>               Book 1:1 DevOps mentorship session (topmate.io)
-  <span class="term-hl-purple">blog</span>                  Open engineering blog & deep dives (blog.faisal.host)
-  <span class="term-hl-purple">notes</span>                 Open Notion architecture runbooks & notes (notes.faisal.host)
+  <span class="term-hl-amber">blog</span>                  Engineering blog preview & upcoming topics [Coming Soon]
+  <span class="term-hl-amber">notes</span>                 Architecture runbooks preview [Coming Soon]
   <span class="term-hl-purple">resume</span>                Download official PDF resume (Faisal_Ansari_Resume.pdf)
   <span class="term-hl-purple">faisal --experience</span>   Summarize 8+ years of progressive DevOps & Cloud roles
+  <span class="term-hl-purple">faisal --timeline</span>     Render ASCII career timeline (2018 – Present)
+  <span class="term-hl-purple">faisal --skills</span>       Print categorized DevOps, Cloud & Security stack
   <span class="term-hl-purple">faisal --certifications</span> Print verified AWS & GitHub enterprise credentials
   <span class="term-hl-purple">faisal --contact</span>        Show direct communication channels
-  <span class="term-hl-dim">whoami | pwd | ls | git status | uname -a | uptime | clear</span>
+  <span class="term-hl-dim">cat /etc/architecture | whoami | pwd | ls | git status | uname -a | uptime | clear</span>
 `,
 
     'kubectl get nodes': () => `
@@ -279,8 +281,8 @@ Faisal has embedded enterprise security and compliance guardrails across regulat
 - <span class="term-hl-dim">LinkedIn:</span> <a href="https://linkedin.com/in/clumsyfaisal" target="_blank" style="color:#3b82f6; text-decoration:underline;">linkedin.com/in/clumsyfaisal</a> ↗
 - <span class="term-hl-dim">X (Twitter):</span> <a href="https://x.com/clumsyfaisal" target="_blank" style="color:#e2e8f0; text-decoration:underline;">x.com/clumsyfaisal</a> ↗ (@clumsyfaisal)
 - <span class="term-hl-dim">Platform Status:</span> <a href="https://status.faisal.host" target="_blank" style="color:#10b981; text-decoration:underline; font-weight:600;">https://status.faisal.host</a> ↗ (Live SLA)
-- <span class="term-hl-dim">Engineering Blog:</span> <a href="https://blog.faisal.host" target="_blank" style="color:#38bdf8; text-decoration:underline; font-weight:600;">https://blog.faisal.host</a> ↗
-- <span class="term-hl-dim">Notion Notes:</span> <a href="https://notes.faisal.host" target="_blank" style="color:#f59e0b; text-decoration:underline; font-weight:600;">https://notes.faisal.host</a> ↗
+- <span class="term-hl-dim">Engineering Blog:</span> <span class="term-hl-amber">blog.faisal.host [Coming Soon]</span>
+- <span class="term-hl-dim">Notion Notes:</span> <span class="term-hl-amber">notes.faisal.host [Coming Soon]</span>
 - <span class="term-hl-dim">Availability:</span> Open for Technical Lead, Cloud Architect &amp; Senior DevOps leadership roles.
 `,
 
@@ -438,41 +440,68 @@ URL: <a href="https://linkedin.com/in/clumsyfaisal" target="_blank" style="color
 
     'faisal --linkedin': () => commands['linkedin'](),
 
-    'blog': () => {
-      setTimeout(() => window.open('https://blog.faisal.host', '_blank', 'noopener,noreferrer'), 400);
-      return `
-<span class="term-hl-blue">★ Opening Faisal Ansari's Engineering Blog ★</span>
-URL: <a href="https://blog.faisal.host" target="_blank" style="color:#38bdf8; text-decoration:underline; font-weight:700;">https://blog.faisal.host</a> ↗
-<span class="term-hl-dim">Deep-dive technical articles on OpenShift multi-DC operations, Amazon EKS Karpenter autoscaling, Apache Kafka lag remediation, Tanzu GemFire cache tuning, and DevSecOps pipelines.</span>
-`;
-    },
+    'blog': () => `
+<span class="term-hl-amber">⏳ Engineering Blog (blog.faisal.host) — Coming Soon</span>
+<span class="term-hl-dim">Status:</span> Curating production deep-dives before DNS cutover.
+<span class="term-hl-blue">Upcoming Articles:</span>
+  • Multi-DC OpenShift Operations &amp; Controlled Banking Deployments
+  • Amazon EKS + Karpenter: Cutting Compute Spend by 38%
+  • Troubleshooting Kafka Consumer Lag &amp; GemFire Memory Anomalies
+  • Zero-Plaintext GitOps with Bitnami Sealed Secrets (kubeseal)
+<span class="term-hl-dim">Meanwhile, explore live breakdowns in the <a href="#case-studies" style="color:#38bdf8; text-decoration:underline;">Case Studies</a> section above.</span>
+`,
 
-    'faisal --blog': () => {
-      setTimeout(() => window.open('https://blog.faisal.host', '_blank', 'noopener,noreferrer'), 400);
-      return `
-<span class="term-hl-blue">★ Opening Faisal Ansari's Engineering Blog ★</span>
-URL: <a href="https://blog.faisal.host" target="_blank" style="color:#38bdf8; text-decoration:underline; font-weight:700;">https://blog.faisal.host</a> ↗
-<span class="term-hl-dim">Redirecting to blog.faisal.host in a new tab...</span>
-`;
-    },
+    'faisal --blog': () => commands['blog'](),
 
-    'notes': () => {
-      setTimeout(() => window.open('https://notes.faisal.host', '_blank', 'noopener,noreferrer'), 400);
-      return `
-<span class="term-hl-blue">★ Opening Faisal Ansari's Architecture Notes (Notion) ★</span>
-URL: <a href="https://notes.faisal.host" target="_blank" style="color:#f59e0b; text-decoration:underline; font-weight:700;">https://notes.faisal.host</a> ↗
-<span class="term-hl-dim">Personal Notion workspace containing Cloud Runbooks, Kubernetes cheatsheets, Istio mTLS reference guides, and Infrastructure as Code design blueprints.</span>
-`;
-    },
+    'notes': () => `
+<span class="term-hl-amber">⏳ Architecture Runbooks &amp; Notes (notes.faisal.host) — Coming Soon</span>
+<span class="term-hl-dim">Status:</span> Polishing Notion playbooks &amp; K8s/AWS runbooks for public release.
+<span class="term-hl-blue">Upcoming Runbooks:</span>
+  • OpenShift / EKS Incident Triage &amp; LGTM Correlation Playbook
+  • Istio Strict mTLS &amp; Envoy Traffic Routing Checklists
+  • Terraform Modular AWS Landing Zone &amp; Control Tower Blueprints
+  • DPDPA / RBI / HIPAA / GDPR DevSecOps Guardrail Matrix
+<span class="term-hl-dim">Meanwhile, run <span class="term-hl-purple">faisal --compliance</span> or <span class="term-hl-purple">faisal --skills</span> right here.</span>
+`,
 
-    'faisal --notes': () => {
-      setTimeout(() => window.open('https://notes.faisal.host', '_blank', 'noopener,noreferrer'), 400);
-      return `
-<span class="term-hl-blue">★ Opening Faisal Ansari's Architecture Notes (Notion) ★</span>
-URL: <a href="https://notes.faisal.host" target="_blank" style="color:#f59e0b; text-decoration:underline; font-weight:700;">https://notes.faisal.host</a> ↗
-<span class="term-hl-dim">Redirecting to notes.faisal.host in a new tab...</span>
-`;
-    },
+    'faisal --notes': () => commands['notes'](),
+
+    'faisal --skills': () => `
+<span class="term-hl-blue">★ Faisal Ansari — Enterprise Technical Competency Matrix ★</span>
+<span class="term-hl-cyan">Cloud &amp; AWS:</span>         EKS, EC2, VPC, Transit Gateway, Route 53, CloudFront, S3, RDS, WAF, Control Tower, IAM/SSO
+<span class="term-hl-cyan">Containers &amp; Mesh:</span>   OpenShift (OCP), Kubernetes, MicroK8s, Karpenter, Docker, Helm, Istio Service Mesh
+<span class="term-hl-cyan">IaC &amp; Config Mgmt:</span>   Terraform, Ansible, Chef
+<span class="term-hl-cyan">CI/CD &amp; Scripting:</span>   GitHub Actions, Jenkins Declarative, Bitbucket Pipelines, Python, Boto3, Bash, Groovy
+<span class="term-hl-cyan">Observability:</span>       Prometheus, Grafana, Loki, Tempo (LGTM), CloudWatch, Alertmanager, SIEM Logs
+<span class="term-hl-cyan">Data &amp; Messaging:</span>    Apache Kafka, VMware Tanzu GemFire, Liferay
+<span class="term-hl-cyan">DevSecOps:</span>           SonarQube (SAST), OWASP ZAP &amp; Burp Suite (DAST), Trivy, Black Duck, Sealed Secrets
+<span class="term-hl-cyan">Compliance &amp; AI:</span>     DPDPA, RBI Guidelines, GDPR, HIPAA, SAMA | OpenAI, Claude, Gemini, Antigravity
+`,
+
+    'faisal --timeline': () => `
+<span class="term-hl-blue">★ Career Progression Timeline (Sep 2018 – Present) ★</span>
+2018 Sep ──● <span class="term-hl-cyan">Indicsoft Technologies Pvt Ltd</span>  | Software Engineer (Python/Odoo/AWS)      [Sep 2018 – Feb 2019]
+           │
+2019 Mar ──● <span class="term-hl-cyan">Viiking Paymaster Pvt Ltd</span>       | Sr. Executive – Software Dev Analyst    [Mar 2019 – Feb 2022]
+           │
+2022 Feb ──● <span class="term-hl-cyan">Eye Care Leaders (Sightview)</span>    | DevOps Engineer (AWS)                   [Feb 2022 – May 2023]
+           │
+2023 Jun ──● <span class="term-hl-cyan">Binmile Technologies</span>            | Sr. DevOps Engineer (AWS)               [Jun 2023 – Jan 2025]
+           │
+2025 Jan ──● <span class="term-hl-cyan">Incedo</span>                          | Technical Lead (DevOps)                 [Jan 2025 – Sep 2025]
+           │
+2025 Sep ──◉ <span class="term-hl-green">State Bank of India (SBI)</span>       | Deputy Manager (Systems)                [Sep 2025 – Present]
+`,
+
+    'cat /etc/architecture': () => `
+<span class="term-hl-blue"># /etc/architecture — faisal.host Production Edge Stack</span>
+DNS Layer      : Amazon Route 53 (Global Anycast A/AAAA Alias)
+Edge CDN       : AWS CloudFront (450+ PoPs, HTTP/2 &amp; HTTP/3, Brotli/Gzip)
+TLS &amp; Security : ACM TLSv1.3 + CloudFront Managed-SecurityHeadersPolicy (HSTS, XFO, nosniff)
+Origin Storage : Private Amazon S3 Bucket via Origin Access Control (OAC) — Zero Public Access
+CI/CD Pipelines: GitHub Actions -> dev (preview.faisal.host, noindex) -> main (faisal.host)
+SLA Monitor    : status.faisal.host (Upptime 5-min automated checks)
+`,
 
     'resume': () => {
       setTimeout(() => {
@@ -699,9 +728,11 @@ Date:   Thu Sep 10 18:22:15 2026 +0530
       return commands['git status']();
     }
 
-    // Handle blog, notes, resume, status, topmate, github, x, linkedin
+    // Handle blog, notes, resume, status, topmate, github, x, linkedin, skills, timeline
     if (binary === 'blog') return commands['blog']();
     if (binary === 'notes' || binary === 'notion') return commands['notes']();
+    if (binary === 'skills') return commands['faisal --skills']();
+    if (binary === 'timeline') return commands['faisal --timeline']();
     if (binary === 'resume' || binary === 'cv') return commands['resume']();
     if (binary === 'status' || binary === 'uptime') return commands['status']();
     if (binary === 'topmate' || binary === 'mentor' || binary === 'mentorship') return commands['topmate']();
@@ -732,6 +763,9 @@ Date:   Thu Sep 10 18:22:15 2026 +0530
     if (binary === 'uptime') return commands['uptime']();
     if (binary === 'date') return commands['date']();
     if (binary === 'cat') {
+      if (argStr.includes('/etc/architecture') || argStr.includes('architecture')) {
+        return commands['cat /etc/architecture']();
+      }
       return `<span class="term-hl-blue"># SBI Production Multi-Region Platform</span>\nHigh-throughput banking platform managed by Faisal Ansari (Deputy Manager Systems). Built with EKS, OpenShift, Istio, and LGTM observability.`;
     }
     if (binary === 'echo') {
@@ -745,6 +779,8 @@ Date:   Thu Sep 10 18:22:15 2026 +0530
     // Handle faisal personal CLI
     if (binary === 'faisal') {
       if (argStr.includes('exp') || argStr.includes('experience')) return commands['faisal --experience']();
+      if (argStr.includes('time') || argStr.includes('timeline')) return commands['faisal --timeline']();
+      if (argStr.includes('skill')) return commands['faisal --skills']();
       if (argStr.includes('comp') || argStr.includes('gdpr') || argStr.includes('hipaa') || argStr.includes('sama') || argStr.includes('dpdpa')) return commands['faisal --compliance']();
       if (argStr.includes('cert') || argStr.includes('badge')) return commands['faisal --certifications']();
       if (argStr.includes('blog')) return commands['blog']();
@@ -758,13 +794,15 @@ Date:   Thu Sep 10 18:22:15 2026 +0530
 <span class="term-hl-blue">Faisal Ansari — Cloud &amp; Platform Architect</span>
 Options:
   --experience      Career timeline & roles (SBI, Incedo, Binmile, ECL, Viiking, Indicsoft)
+  --timeline        ASCII career progression chart (2018 – Present)
+  --skills          Categorized DevOps, Cloud, Observability & Security stack
   --compliance      Global governance matrix (GDPR, DPDPA, HIPAA, SAMA, RBI)
   --certifications  AWS Solutions Architect, SysOps, AI, GitHub
   --resume          Download official PDF resume (Faisal_Ansari_Resume.pdf)
   --status          Check live infrastructure SLA (status.faisal.host)
   --topmate         Book 1:1 mentorship session (topmate.io)
-  --blog            Read engineering deep-dives (blog.faisal.host)
-  --notes           Read Notion architecture notes (notes.faisal.host)
+  --blog            Engineering blog preview (Coming Soon)
+  --notes           Architecture runbooks preview (Coming Soon)
   --contact         Direct WhatsApp, email, LinkedIn and contact info
 `;
     }
@@ -892,9 +930,14 @@ Options:
         'traffic',
         'telemetry',
         'faisal --experience',
+        'faisal --timeline',
+        'faisal --skills',
         'faisal --compliance',
         'faisal --certifications',
         'faisal --contact',
+        'cat /etc/architecture',
+        'blog',
+        'notes',
         'help',
         'clear'
       ];

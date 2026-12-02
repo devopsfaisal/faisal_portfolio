@@ -64,8 +64,8 @@
     rel="stylesheet">
 
   <!-- Core CSS -->
-  <link rel="stylesheet" href="css/style.css?v=8">
-  <link rel="stylesheet" href="css/components.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/components.css?v=11">
 
   <!-- Credly Badge Verification Embed Script -->
   <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
@@ -115,13 +115,40 @@
           "SAMA Framework",
           "RBI Regulatory Requirements"
         ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AWS Certified Solutions Architect – Associate",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Amazon Web Services (AWS)" },
+            "url": "https://www.credly.com/badges/6a683a9d-70e0-48e2-af4b-965830228ddb"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AWS Certified SysOps Administrator – Associate",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Amazon Web Services (AWS)" },
+            "url": "https://www.credly.com/badges/92deb50b-89b3-448c-a6ab-832a265cdb58"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AWS Certified AI Practitioner",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Amazon Web Services (AWS)" },
+            "url": "https://www.credly.com/badges/f1a558a0-0910-4e6e-a0c3-c25c18c9c566"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "GitHub Foundations",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "GitHub" }
+          }
+        ],
         "sameAs": [
           "https://linkedin.com/in/clumsyfaisal",
           "https://github.com/devopsfaisal",
           "https://x.com/clumsyfaisal",
           "https://topmate.io/clumsyfaisal",
-          "https://blog.faisal.host",
-          "https://notes.faisal.host",
           "https://status.faisal.host"
         ]
       },
@@ -182,10 +209,10 @@
           <li><a href="#case-studies" class="nav-link">Case Studies</a></li>
           <li><a href="#experience" class="nav-link">Experience</a></li>
           <li><a href="#skills-cert" class="nav-link">Skills & Certs</a></li>
-          <li><a href="https://blog.faisal.host" target="_blank" rel="noopener" class="nav-link nav-link-blog"
-              title="Engineering Blog">Blog ↗</a></li>
-          <li><a href="https://notes.faisal.host" target="_blank" rel="noopener" class="nav-link nav-link-notes"
-              title="Architecture Notes & Notion Runbooks">Notes ↗</a></li>
+          <li><button type="button" class="nav-link nav-link-blog coming-soon-trigger" data-hub="blog"
+              title="Engineering Blog — Coming Soon">Blog <span class="nav-soon-pill">Soon</span></button></li>
+          <li><button type="button" class="nav-link nav-link-notes coming-soon-trigger" data-hub="notes"
+              title="Architecture Notes &amp; Runbooks — Coming Soon">Notes <span class="nav-soon-pill">Soon</span></button></li>
         </ul>
       </nav>
 
@@ -316,6 +343,14 @@
               </svg>
               Download Resume
             </a>
+            <button type="button" class="btn btn-outline-primary" id="btnPreviewResume"
+              title="Preview Official PDF Resume in Browser">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              Preview Resume
+            </button>
             <a href="#terminal" class="btn btn-outline-primary">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="4 17 10 11 4 5"></polyline>
@@ -792,7 +827,7 @@
             <span
               style="color: var(--primary); font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem;">❯</span>
             <input type="text" class="terminal-input" id="terminalInput"
-              placeholder="Try 'kubectl get nodes', 'terraform plan', 'blog', or 'help'..." autocomplete="off"
+              placeholder="Try 'kubectl get nodes', 'faisal --timeline', 'cat /etc/architecture', or 'help'..." autocomplete="off"
               spellcheck="false">
           </div>
 
@@ -819,16 +854,19 @@
               style="color: var(--accent-k8s); border-color: var(--accent-k8s-border); background: var(--accent-k8s-light);"
               data-cmd="grafana alerts">grafana alerts</button>
 
-            <span class="quick-cmd-label" style="margin-left: 0.5rem; color: var(--accent-cyan);">Subdomains:</span>
+            <span class="quick-cmd-label" style="margin-left: 0.5rem; color: var(--accent-cyan);">Knowledge &amp; CLI:</span>
             <button class="quick-cmd-chip"
               style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.1);"
-              data-cmd="blog">blog ↗</button>
+              data-cmd="blog">blog (soon)</button>
             <button class="quick-cmd-chip"
               style="color: #f59e0b; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.1);"
-              data-cmd="notes">notes (notion) ↗</button>
+              data-cmd="notes">notes (soon)</button>
 
             <button class="quick-cmd-chip" data-cmd="faisal --certifications">faisal --certifications</button>
             <button class="quick-cmd-chip" data-cmd="faisal --experience">faisal --experience</button>
+            <button class="quick-cmd-chip" data-cmd="faisal --timeline">faisal --timeline</button>
+            <button class="quick-cmd-chip" data-cmd="faisal --skills">faisal --skills</button>
+            <button class="quick-cmd-chip" data-cmd="cat /etc/architecture">cat /etc/architecture</button>
             <button class="quick-cmd-chip" data-cmd="faisal --compliance" style="color: #10b981; border-color: rgba(16, 185, 129, 0.4);">faisal --compliance</button>
             <button class="quick-cmd-chip" data-cmd="traffic" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);">traffic</button>
             <button class="quick-cmd-chip" data-cmd="telemetry" style="color: #10b981; border-color: rgba(16, 185, 129, 0.4);">telemetry</button>
@@ -854,14 +892,14 @@
 
       <!-- Filters -->
       <div class="case-study-controls">
-        <button class="filter-btn active" data-filter="all">All Disciplines (10)</button>
+        <button class="filter-btn active" data-filter="all">All Disciplines (11)</button>
         <button class="filter-btn" data-filter="banking">Banking & Enterprise (4)</button>
-        <button class="filter-btn" data-filter="aws">AWS & Cloud Infra (3)</button>
+        <button class="filter-btn" data-filter="aws">AWS & Cloud Infra (4)</button>
         <button class="filter-btn" data-filter="cicd">CI/CD & Appliances (2)</button>
         <button class="filter-btn" data-filter="devsecops">DevSecOps & Security (1)</button>
       </div>
 
-      <!-- Grid of 9 Case Studies -->
+      <!-- Grid of 11 Case Studies -->
       <div class="case-studies-grid">
 
         <!-- Case 1: OpenShift Banking Operations -->
@@ -1190,6 +1228,39 @@
           </div>
           <div class="case-card-footer">
             <button class="case-action-btn" data-case="case-vmware-migration">
+              Deep Dive Architecture <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Case 11: FinTech ERP Containerization & Hybrid AWS -->
+        <div class="case-card" data-category="aws">
+          <div class="case-card-header">
+            <span class="case-org-tag">Viiking Paymaster / Indicsoft</span>
+            <span class="badge badge-blue">FinTech &amp; AWS</span>
+          </div>
+          <h3 class="case-title">FinTech ERP Containerization, IPSec VPN &amp; AWS Optimization</h3>
+          <p class="case-desc">
+            Containerized Python/Odoo FinTech workloads using Docker &amp; Nginx load balancing, automated Jenkins/Chef
+            releases, and configured AWS Site-to-Site IPSec VPN tunnels.
+          </p>
+          <div class="case-key-metrics">
+            <div class="metric-micro-item">
+              <span class="metric-micro-val">Site-to-Site</span>
+              <span class="metric-micro-label">IPSec VPN</span>
+            </div>
+            <div class="metric-micro-item">
+              <span class="metric-micro-val">Docker + Nginx</span>
+              <span class="metric-micro-label">LB Architecture</span>
+            </div>
+          </div>
+          <div class="case-tech-stack">
+            <span class="badge badge-gray">Docker &amp; Nginx</span>
+            <span class="badge badge-gray">Jenkins &amp; Chef</span>
+            <span class="badge badge-gray">Python / Odoo</span>
+          </div>
+          <div class="case-card-footer">
+            <button class="case-action-btn" data-case="case-fintech-erp-aws">
               Deep Dive Architecture <span>→</span>
             </button>
           </div>
@@ -1965,10 +2036,10 @@
           <ul class="footer-links footer-ecosystem-links">
             <li><a href="https://github.com/devopsfaisal" target="_blank" rel="noopener"><span
                   class="footer-eco-icon">🐙</span> GitHub Repositories ↗</a></li>
-            <li><a href="https://blog.faisal.host" target="_blank" rel="noopener"><span
-                  class="footer-eco-icon">✍️</span> Engineering Blog ↗</a></li>
-            <li><a href="https://notes.faisal.host" target="_blank" rel="noopener"><span
-                  class="footer-eco-icon">📓</span> Architecture Runbooks ↗</a></li>
+            <li><button type="button" class="footer-soon-btn coming-soon-trigger" data-hub="blog"><span
+                  class="footer-eco-icon">✍️</span> Engineering Blog <span class="footer-soon-pill">Soon</span></button></li>
+            <li><button type="button" class="footer-soon-btn coming-soon-trigger" data-hub="notes"><span
+                  class="footer-eco-icon">📓</span> Architecture Runbooks <span class="footer-soon-pill">Soon</span></button></li>
             <li><a href="https://status.faisal.host" target="_blank" rel="noopener"><span
                   class="footer-eco-icon">🟢</span> Systems Status &amp; SLA ↗</a></li>
             <li><a href="https://topmate.io/clumsyfaisal" target="_blank" rel="noopener"><span
@@ -2275,13 +2346,89 @@
     </div>
   </div>
 
+  <!-- In-Page Resume Preview Modal -->
+  <div class="modal-overlay" id="resumePreviewModal" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog resume-modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="badge badge-emerald">Verified PDF Resume</span>
+            <span class="badge badge-blue">Sep 2018 – Present (8+ Years)</span>
+          </div>
+          <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary); margin-top: 0.35rem;">
+            Faisal_Ansari_Resume.pdf
+          </h3>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <a href="assets/Faisal_Ansari_Resume.pdf" download="Faisal_Ansari_Resume.pdf"
+            class="btn btn-primary btn-sm" style="font-size: 0.78rem; padding: 0.4rem 0.85rem;">
+            Download PDF
+          </a>
+          <a href="assets/Faisal_Ansari_Resume.pdf" target="_blank" rel="noopener"
+            class="btn btn-outline-primary btn-sm" style="font-size: 0.78rem; padding: 0.4rem 0.85rem;">
+            Open Tab ↗
+          </a>
+          <button class="modal-close-btn" id="resumeModalCloseBtn" aria-label="Close modal">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body" style="padding: 1rem 1.5rem 1.5rem; gap: 0.85rem;">
+        <div class="resume-frame-wrap">
+          <iframe id="resumePdfFrame" data-src="assets/Faisal_Ansari_Resume.pdf#view=FitH"
+            title="Faisal Ansari Resume PDF Preview" class="resume-pdf-frame"></iframe>
+        </div>
+        <div class="resume-modal-fallback">
+          <span>If your browser blocks inline PDF preview, use <strong>Download PDF</strong> or <strong>Open Tab ↗</strong> above.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Knowledge Hub (Blog & Notes) Coming Soon Modal -->
+  <div class="modal-overlay" id="comingSoonModal" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-amber" id="comingSoonBadge">Coming Soon</span>
+          <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary); margin-top: 0.4rem;"
+            id="comingSoonTitle">
+            Engineering Blog &amp; Architecture Runbooks
+          </h3>
+        </div>
+        <button class="modal-close-btn" id="comingSoonCloseBtn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body" style="gap: 1.25rem;">
+        <p class="modal-section-p" id="comingSoonDesc">
+          Dedicated subdomains are currently being curated and will go live shortly.
+        </p>
+
+        <div class="modal-highlights-box">
+          <h4 class="modal-section-title" style="color: var(--primary);">
+            <span>🚀</span> Planned Releases
+          </h4>
+          <ul class="coming-soon-topics" id="comingSoonTopics"></ul>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+          <a href="#case-studies" class="btn btn-primary btn-sm" id="comingSoonExploreCases">
+            Explore Live Case Studies →
+          </a>
+          <a href="https://github.com/devopsfaisal" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+            GitHub Repositories ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
-  <script src="js/terminal.js?v=4"></script>
-  <script src="js/topology.js?v=9"></script>
+  <script src="js/terminal.js?v=5"></script>
+  <script src="js/topology.js?v=10"></script>
   <script src="js/telemetry.js?v=2"></script>
   <script src="js/edge-telemetry.js?v=2"></script>
   <script src="js/dns-security.js?v=1"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 
 </html>

@@ -90,9 +90,9 @@ document.addEventListener('DOMContentLoaded', () => {
         chips: ['Vanilla JS', 'Zero Runtime Bloat', '100 Lighthouse Score', 'Pure CSS Tokens']
       },
       'portfolio-ecosystem': {
-        title: '✍️ Cloud Subdomains & Engineering Knowledge Base',
-        desc: 'Connected ecosystem including blog.faisal.host for in-depth engineering write-ups and notes.faisal.host for architectural runbooks, alongside 1:1 mentorship scheduling on Topmate.',
-        chips: ['blog.faisal.host', 'notes.faisal.host', 'Topmate.io', 'Knowledge Base']
+        title: '✍️ Knowledge Base (Coming Soon) & 1:1 Mentorship',
+        desc: 'Upcoming ecosystem hubs: blog.faisal.host (Engineering Deep-Dives — Coming Soon) and notes.faisal.host (Architecture Runbooks — Coming Soon), alongside active 1:1 mentorship scheduling on Topmate.',
+        chips: ['blog.faisal.host (Coming Soon)', 'notes.faisal.host (Coming Soon)', 'Topmate.io', 'Knowledge Base']
       },
       'portfolio-runtime': {
         title: '💻 Client-Side Interactive Cloud Simulation Engine',
@@ -247,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <circle cx="72.5" cy="33" r="15" fill="#f59e0b" fill-opacity="0.2"/>
           <text x="72.5" y="38" font-size="15" text-anchor="middle">✍️</text>
           <text x="72.5" y="59" font-size="10.5" font-weight="700" fill="#fbbf24" text-anchor="middle" font-family="Plus Jakarta Sans">Subdomains &amp; Docs</text>
-          <text x="72.5" y="73" font-size="8.5" fill="#94a3b8" text-anchor="middle" font-family="Plus Jakarta Sans">blog. &amp; notes.faisal.host</text>
+          <text x="72.5" y="73" font-size="8.5" fill="#94a3b8" text-anchor="middle" font-family="Plus Jakarta Sans">Blog &amp; Notes (Soon)</text>
         </g>
 
         <!-- Node 5: Client Interactive Runtime -->

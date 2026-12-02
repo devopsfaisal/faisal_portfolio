@@ -123,6 +123,18 @@ const caseStudiesData = {
     challenge: 'Migrating legacy VMware virtual machine workloads to AWS cloud while maintaining strict configuration consistency and zero unplanned clinical system downtime under stringent healthcare (HIPAA & GDPR) requirements.',
     solution: 'Engineered Python automation scripts leveraging the pyVmomi API for programmatic vCenter orchestration. Combined with Jenkins declarative pipelines, Chef configuration management, and Terraform to automate pre-flight validation, disk image conversion, and VPC networking.',
     impact: 'Decreased per-instance VM migration windows by 70%, eliminated manual operator configuration errors, and successfully migrated mission-critical healthcare environments with zero data loss.'
+  },
+
+  'case-fintech-erp-aws': {
+    title: 'FinTech ERP Containerization, IPSec VPN & AWS Optimization',
+    org: 'Viiking Paymaster Pvt Ltd / Indicsoft Technologies',
+    category: 'aws',
+    shortDesc: 'Containerized Python/Odoo FinTech systems with Docker & Nginx, automated Jenkins/Chef delivery, and established AWS Site-to-Site IPSec VPN connectivity.',
+    metrics: { 'Connectivity': 'IPSec VPN', 'Containers': 'Docker + Nginx', 'Automation': 'Jenkins & Chef', 'Cost Focus': 'Trusted Advisor' },
+    tags: ['Docker', 'Nginx Load Balancing', 'Jenkins & Chef', 'AWS IPSec VPN', 'Python / Odoo'],
+    challenge: 'Scaling monolithic Python/Odoo FinTech applications (CRM, sales, payroll, inventory, and real-time OTP authentication) with reliable deployments, encrypted partner/environment links, and controlled AWS infrastructure spend.',
+    solution: 'Containerized core services with Docker behind Nginx reverse-proxy load balancers, standardized server provisioning with Chef and Jenkins CI/CD pipelines, configured AWS Site-to-Site IPSec VPN tunnels, and tuned compute/storage using CloudWatch and AWS Trusted Advisor.',
+    impact: 'Delivered repeatable containerized deployments across environments, hardened hybrid connectivity via IPSec VPN, and built the operational reliability baseline for subsequent enterprise Kubernetes and OpenShift platforms.'
   }
 };
 
@@ -227,8 +239,116 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') {
+      closeModal();
+      closeResumeModal();
+      closeComingSoonModal();
+    }
   });
+
+  // 3b. In-Page Resume Preview Modal Logic
+  const resumeModal = document.getElementById('resumePreviewModal');
+  const btnPreviewResume = document.getElementById('btnPreviewResume');
+  const resumeModalCloseBtn = document.getElementById('resumeModalCloseBtn');
+  const resumePdfFrame = document.getElementById('resumePdfFrame');
+
+  function openResumeModal() {
+    if (!resumeModal) return;
+    if (resumePdfFrame && !resumePdfFrame.getAttribute('src')) {
+      resumePdfFrame.setAttribute('src', resumePdfFrame.getAttribute('data-src'));
+    }
+    resumeModal.style.display = 'flex';
+    resumeModal.setAttribute('aria-hidden', 'false');
+    resumeModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeResumeModal() {
+    if (!resumeModal || !resumeModal.classList.contains('open')) return;
+    resumeModal.classList.remove('open');
+    resumeModal.style.display = 'none';
+    resumeModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (btnPreviewResume) btnPreviewResume.addEventListener('click', openResumeModal);
+  if (resumeModalCloseBtn) resumeModalCloseBtn.addEventListener('click', closeResumeModal);
+  if (resumeModal) {
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) closeResumeModal();
+    });
+  }
+
+  // 3c. Knowledge Hub (Blog & Notes) Coming Soon Modal Logic
+  const comingSoonModal = document.getElementById('comingSoonModal');
+  const comingSoonCloseBtn = document.getElementById('comingSoonCloseBtn');
+  const comingSoonBadge = document.getElementById('comingSoonBadge');
+  const comingSoonTitle = document.getElementById('comingSoonTitle');
+  const comingSoonDesc = document.getElementById('comingSoonDesc');
+  const comingSoonTopics = document.getElementById('comingSoonTopics');
+  const comingSoonExploreCases = document.getElementById('comingSoonExploreCases');
+
+  const comingSoonContent = {
+    blog: {
+      badge: 'blog.faisal.host • Coming Soon',
+      title: 'Engineering Blog — Launching Soon',
+      desc: 'In-depth engineering write-ups are being prepared before DNS cutover for blog.faisal.host.',
+      topics: [
+        'Multi-DC OpenShift (OCP) operations & controlled banking release workflows',
+        'Amazon EKS + Karpenter: Dynamic node consolidation and 38% compute cost savings',
+        'Debugging Apache Kafka consumer lag & VMware Tanzu GemFire memory anomalies',
+        'Zero-plaintext GitOps pipelines using Bitnami Sealed Secrets (kubeseal)'
+      ]
+    },
+    notes: {
+      badge: 'notes.faisal.host • Coming Soon',
+      title: 'Architecture Runbooks & Notes — Launching Soon',
+      desc: 'Structured Notion playbooks, Terraform blueprints, and production triage checklists are being organized for notes.faisal.host.',
+      topics: [
+        'LGTM Observability correlation playbook (Prometheus, Loki, Tempo, Grafana)',
+        'Istio Strict mTLS & Envoy traffic routing diagnostic checklists',
+        'AWS Control Tower Landing Zone & Terraform modular patterns',
+        'Compliance implementation guides: DPDPA, RBI Guidelines, HIPAA, GDPR & SAMA'
+      ]
+    }
+  };
+
+  function openComingSoonModal(hubKey) {
+    if (!comingSoonModal) return;
+    const cfg = comingSoonContent[hubKey] || comingSoonContent.blog;
+    if (comingSoonBadge) comingSoonBadge.textContent = cfg.badge;
+    if (comingSoonTitle) comingSoonTitle.textContent = cfg.title;
+    if (comingSoonDesc) comingSoonDesc.textContent = cfg.desc;
+    if (comingSoonTopics) {
+      comingSoonTopics.innerHTML = cfg.topics.map(item => `<li>${item}</li>`).join('');
+    }
+    comingSoonModal.style.display = 'flex';
+    comingSoonModal.setAttribute('aria-hidden', 'false');
+    comingSoonModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeComingSoonModal() {
+    if (!comingSoonModal || !comingSoonModal.classList.contains('open')) return;
+    comingSoonModal.classList.remove('open');
+    comingSoonModal.style.display = 'none';
+    comingSoonModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.coming-soon-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openComingSoonModal(btn.getAttribute('data-hub') || 'blog');
+    });
+  });
+
+  if (comingSoonCloseBtn) comingSoonCloseBtn.addEventListener('click', closeComingSoonModal);
+  if (comingSoonExploreCases) comingSoonExploreCases.addEventListener('click', closeComingSoonModal);
+  if (comingSoonModal) {
+    comingSoonModal.addEventListener('click', (e) => {
+      if (e.target === comingSoonModal) closeComingSoonModal();
+    });
+  }
 
   // 4. Copy to Clipboard Functionality
   const copyElements = document.querySelectorAll('.copy-trigger');

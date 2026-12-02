@@ -3,8 +3,9 @@
 > Enterprise portfolio website of Faisal Ansari (Deputy Manager Systems @ State Bank of India), showcasing multi-region OpenShift operations, AWS EKS Karpenter autoscaling, Tanzu GemFire caching, Apache Kafka lag remediation, and DevSecOps pipelines.
 
 Live Site: [https://faisal.host](https://faisal.host)  
-Engineering Blog: [https://blog.faisal.host](https://blog.faisal.host)  
-Notion Architecture Notes: [https://notes.faisal.host](https://notes.faisal.host)  
+Status Monitor: [https://status.faisal.host](https://status.faisal.host)  
+Engineering Blog: `blog.faisal.host` *(Coming Soon)*  
+Notion Architecture Notes: `notes.faisal.host` *(Coming Soon)*  
 
 ---
 
