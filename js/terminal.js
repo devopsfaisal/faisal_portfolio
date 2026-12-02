@@ -221,14 +221,16 @@ Type <span class="term-hl-purple">help</span> or click any quick command chip be
 2. <span class="term-hl-green">Incedo</span> | Technical Lead (DevOps) [Jan 2025 – Sep 2025]
    - Air-gapped on-prem K8s appliance (VMDK), Sealed Secrets automation, AWS &amp; Terraform CI/CD.
    - <span class="term-hl-amber">Compliance:</span> Applied HIPAA &amp; GDPR requirements across Kubernetes and cloud workflows.
-3. <span class="term-hl-green">Binmile Technologies</span> | Sr. DevOps Engineer (AWS) [Jun 2024 – Jan 2025]
+3. <span class="term-hl-green">Binmile Technologies</span> | Sr. DevOps Engineer (AWS) [Jun 2023 – Jan 2025]
    - EKS + Karpenter dynamic node autoscaling, LGTM (Prometheus, Loki, Tempo, Grafana), DevSecOps.
    - <span class="term-hl-amber">Compliance:</span> Embedded security controls adhering to GDPR, HIPAA, SAMA &amp; DPDPA standards.
-4. <span class="term-hl-green">Eye Care Leaders / Sightview</span> | DevOps Engineer (AWS) [Feb 2023 – May 2024]
+4. <span class="term-hl-green">Eye Care Leaders / Sightview</span> | DevOps Engineer (AWS) [Feb 2022 – May 2023]
    - Python pyVmomi automation, AWS Control Tower, Jenkins Declarative pipelines, S3-to-RDS backup/restore.
    - <span class="term-hl-amber">Compliance:</span> Enforced healthcare security in compliance with HIPAA &amp; GDPR.
-5. <span class="term-hl-green">Viiking Paymaster &amp; Indicsoft</span> | DevOps / Python [2018 – 2023]
-   - FinTech ERP, Docker/Nginx, AWS cost optimization, Linux systems engineering.
+5. <span class="term-hl-green">Viiking Paymaster Pvt Ltd</span> | Senior Executive – Software Development Analyst [Mar 2019 – Feb 2022]
+   - AWS infrastructure &amp; cost optimization, Jenkins CI/CD, Chef, Docker/Nginx, IPSec VPN, Python/Odoo.
+6. <span class="term-hl-green">Indicsoft Technologies Pvt Ltd</span> | Software Engineer (Python/Odoo/AWS) [Sep 2018 – Feb 2019]
+   - Career foundation in Python/Odoo application development, AWS deployment, and Linux operations.
 `,
 
     'faisal --compliance': () => `
@@ -755,7 +757,7 @@ Date:   Thu Sep 10 18:22:15 2026 +0530
       return `
 <span class="term-hl-blue">Faisal Ansari — Cloud &amp; Platform Architect</span>
 Options:
-  --experience      Career timeline & roles (SBI, Incedo, Binmile, ECL)
+  --experience      Career timeline & roles (SBI, Incedo, Binmile, ECL, Viiking, Indicsoft)
   --compliance      Global governance matrix (GDPR, DPDPA, HIPAA, SAMA, RBI)
   --certifications  AWS Solutions Architect, SysOps, AI, GitHub
   --resume          Download official PDF resume (Faisal_Ansari_Resume.pdf)
